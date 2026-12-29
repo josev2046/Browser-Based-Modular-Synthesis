@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Liberation Sans
+skinparam componentStyle rectangle
+node "Computer" {
+  component "Web Audio graph\nsynthStem → ChannelMerger" as graph
+  component "Return capture\ngetUserMedia or DAW" as cap
+}
+node "Multi-channel USB audio interface" as io {
+  component "Line output 3" as o3
+  component "Input" as in
+}
+component "Re-amp box\nor attenuation" as box
+component "Analogue processor\n(filter, vocoder carrier\nor tape delay)" as fx
+graph --> o3 : USB
+o3 --> box : line level
+box --> fx : reduced level
+fx --> in : return
+in --> cap : USB
+@enduml

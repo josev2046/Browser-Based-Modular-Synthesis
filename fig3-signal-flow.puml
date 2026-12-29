@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Liberation Sans
+skinparam componentStyle rectangle
+top to bottom direction
+component "osc1\nsawtooth, f" as o1
+component "osc2\nsquare, f/2, +7 cents" as o2
+component "subGain\n0.4" as sub
+component "amp (per note)\nVCA + amp envelope" as amp
+component "vcf\nlow-pass, Q = 6 dB" as vcf
+component "output\ngain 0.6" as out
+component "AudioContext\ndestination" as dst
+component "lfo\nsine, 1.5 Hz" as lfo
+component "lfoGain\n150 Hz depth" as depth
+component "filter envelope\n2800 Hz → 350 Hz" as env
+o1 --> amp
+o2 --> sub
+sub --> amp
+amp --> vcf
+vcf --> out
+out --> dst
+lfo --> depth
+depth ..> vcf : frequency
+env ..> vcf : frequency
+@enduml

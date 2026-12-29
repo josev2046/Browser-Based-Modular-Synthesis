@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Liberation Sans
+actor User
+participant "Main thread\nsequencer" as Seq
+participant "BrowserMonoSynth" as Synth
+participant "Audio thread" as Audio
+User -> Seq : startSequencer()
+Seq -> Seq : initAudio()
+Seq -> Seq : setInterval(scheduler, 25)
+loop every ~25 ms
+  Seq -> Audio : read currentTime
+  Audio --> Seq : now
+  loop while nextNoteTime < now + 0.1 s
+    opt step is not a rest
+      Seq -> Synth : triggerNote(freq, time, duration)
+      note right of Seq : via scheduleStep() and playNoteAtTime()
+      Synth -> Audio : schedule start, stop and automation
+    end
+    Seq -> Seq : advance nextNoteTime and currentStep
+  end
+end
+User -> Seq : stopSequencer()
+Seq -> Seq : clearInterval(timerId)
+@enduml

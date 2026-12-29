@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Liberation Sans
+hide circle
+class BrowserMonoSynth {
+  +ctx : AudioContext
+  +output : GainNode
+  +vcf : BiquadFilterNode
+  +lfo : OscillatorNode
+  +lfoGain : GainNode
+  +voice : Voice | null
+  +constructor(audioCtx)
+  +triggerNote(frequency, startTime, duration)
+}
+class Voice <<object literal>> {
+  amp : GainNode
+  oscillators : OscillatorNode[2]
+}
+BrowserMonoSynth o-- "0..1" Voice : most recent note
+@enduml

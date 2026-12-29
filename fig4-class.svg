@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="314px" preserveAspectRatio="none" style="width:249px;height:314px;" version="1.1" viewBox="0 0 249 314" width="249px" zoomAndPan="magnify"><defs/><g><!--MD5=[8fff4590a4e832bce24e54b510e10d69]
+class BrowserMonoSynth--><rect fill="#F8F8F8" height="140.9902" id="BrowserMonoSynth" style="stroke: #383838; stroke-width: 1.5;" width="232" x="6" y="8"/><text fill="#000000" font-family="Liberation Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="69" y="24.2559">BrowserMonoSynth</text><line style="stroke: #383838; stroke-width: 1.5;" x1="7" x2="237" y1="31.7988" y2="31.7988"/><ellipse cx="17" cy="42.7988" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="89" x="26" y="46.1167">ctx : AudioContext</text><ellipse cx="17" cy="55.4478" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="86" x="26" y="58.7656">output : GainNode</text><ellipse cx="17" cy="68.0967" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="106" x="26" y="71.4146">vcf : BiquadFilterNode</text><ellipse cx="17" cy="80.7456" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="91" x="26" y="84.0635">lfo : OscillatorNode</text><ellipse cx="17" cy="93.3945" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="90" x="26" y="96.7124">lfoGain : GainNode</text><ellipse cx="17" cy="106.0435" fill="none" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="87" x="26" y="109.3613">voice : Voice | null</text><line style="stroke: #383838; stroke-width: 1.5;" x1="7" x2="237" y1="115.6924" y2="115.6924"/><ellipse cx="17" cy="126.6924" fill="#A6A6A6" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="106" x="26" y="130.0103">constructor(audioCtx)</text><ellipse cx="17" cy="139.3413" fill="#A6A6A6" rx="3" ry="3" style="stroke: #545454; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="206" x="26" y="142.6592">triggerNote(frequency, startTime, duration)</text><!--MD5=[831a3629b6f9943920a36ab53d36e2a2]
+class Voice--><rect fill="#F8F8F8" height="78.8955" id="Voice" style="stroke: #383838; stroke-width: 1.5;" width="152" x="46" y="225"/><text fill="#000000" font-family="Liberation Sans" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="81" x="81.5" y="241.2559">«object literal»</text><text fill="#000000" font-family="Liberation Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="30" x="107" y="255.0547">Voice</text><line style="stroke: #383838; stroke-width: 1.5;" x1="47" x2="197" y1="262.5977" y2="262.5977"/><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="76" x="52" y="276.9155">amp : GainNode</text><text fill="#000000" font-family="Liberation Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="140" x="52" y="289.5645">oscillators : OscillatorNode[2]</text><line style="stroke: #383838; stroke-width: 1.5;" x1="47" x2="197" y1="295.8955" y2="295.8955"/><!--MD5=[f81f91e16892f197f1d3dfc61bd39424]
+reverse link BrowserMonoSynth to Voice--><path d="M122,162.15 C122,183.98 122,206.52 122,224.78 " fill="none" id="BrowserMonoSynth&lt;-Voice" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="122,149.06,118,155.06,122,161.06,126,155.06,122,149.06" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="123" y="192.1938">most recent note</text><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="22" x="97.9031" y="214.1682">0..1</text><!--MD5=[8ef9b30d0294f855eb24e4c0d6bb6e13]
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Liberation Sans
+hide circle
+class BrowserMonoSynth {
+  +ctx : AudioContext
+  +output : GainNode
+  +vcf : BiquadFilterNode
+  +lfo : OscillatorNode
+  +lfoGain : GainNode
+  +voice : Voice | null
+  +constructor(audioCtx)
+  +triggerNote(frequency, startTime, duration)
+}
+class Voice <<object literal>> {
+  amp : GainNode
+  oscillators : OscillatorNode[2]
+}
+BrowserMonoSynth o- - "0..1" Voice : most recent note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 GMT 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
