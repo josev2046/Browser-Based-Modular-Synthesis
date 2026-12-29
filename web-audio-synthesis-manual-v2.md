@@ -1,5 +1,7 @@
 # Browser-Based Modular Synthesis: A Practical Manual for the Web Audio API
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25752109.svg)](https://doi.org/10.5281/zenodo.25752109)
+
 **Author:** José Velázquez, MA  
 **Studio & Imprint:** Voltage & Wave, London (`https://voltageandwave.co.uk/`)  
 **Edition:** Repository Reference Manual (v2.0, December 2026)
